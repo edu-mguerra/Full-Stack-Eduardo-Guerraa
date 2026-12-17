@@ -66,10 +66,10 @@ export default function Projects() {
   };
 
   return (
-    <section className="projects">
-      <div className="projectsHeader">
+    <section className="projectsGitSection" id="github">
+      <div className="projectsGitHeader">
         <h2 className="titleProject">Outros Repositórios</h2>
-        <div className="headerDivider"></div>
+        <div className="gitHeaderDivider"></div>
         <p className="projectsSubtitle">
           Experimentos e outros trabalhos disponíveis no GitHub
         </p>
@@ -119,9 +119,9 @@ export default function Projects() {
                 <div className="projectIcon"><FiFolder size={24} /></div>
                 <h3 className="projectTitle">{formatRepoName(project.name)}</h3>
               </div>
-              <div className="cardContent">
+              <div className="repoCardContent">
                 <p className="projectDescription">
-                  {project.description?.substring(0, 100) || "Projeto em desenvolvimento."}
+                  {project.description || "Projeto em desenvolvimento."}
                 </p>
                 <div className="projectTech">
                   <span className="techValue">{project.language || "Multiplataforma"}</span>
@@ -131,8 +131,9 @@ export default function Projects() {
                 </div>
               </div>
               <div className="cardActions">
-                <a href={project.html_url} target="_blank" rel="noopener noreferrer" className="projectLink">
-                  <FaGithub size={20} />
+                <a href={project.html_url} target="_blank" rel="noopener noreferrer" className="repoCardLink">
+                  <span>Ver repositório</span>
+                  <FaGithub size={18} />
                 </a>
               </div>
             </div>

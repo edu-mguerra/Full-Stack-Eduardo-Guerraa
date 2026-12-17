@@ -1,5 +1,5 @@
 import React from "react";
-import { FiMapPin, FiCpu, FiShield } from "react-icons/fi";
+import { FiMapPin, FiCpu, FiShield, FiRepeat } from "react-icons/fi";
 import { FeaturedProject } from "@/types";
 
 export const FEATURED_REPO_NAMES = [
@@ -19,33 +19,33 @@ export const featuredProjects: FeaturedProject[] = [
     number: "01",
     icon: <FiMapPin size={20} />,
     name: "Análise Fitossanitária e Mapa de Calor",
-    tagline: "Ecossistema Full Stack para monitoramento agronômico com coleta de campo offline e mapas de calor",
+    tagline: "Monitoramento agronômico offline-first com mapas de calor georreferenciados",
     problem:
-      "Identificação e combate a pragas em áreas rurais remotas sem internet. A dependência de fichas manuais atrasava a tomada de decisão em dias e impedia a visão espacial dos focos por talhão.",
-    architecture:
-      "Ecossistema integrado em 3 camadas: app mobile offline-first para campo, API RESTful para processamento geoespacial e dashboard web com mapas de calor interativos:",
+      "Coleta de pragas em áreas rurais sem internet dependia de fichas manuais, atrasando decisões em dias.",
+    architecture: "Ecossistema em 3 camadas (Mobile Offline, API REST e Dashboard Web):",
+    flowTrace: "Coleta GPS (Offline) ➔ Fila AsyncStorage ➔ Sync API Node.js ➔ Mapa de Calor",
     architectureLayers: [
       {
         layer: "Front-end Web",
         badge: "Next.js & React",
         description:
-          "Dashboard analítico em Next.js e React com mapas de calor (Leaflet). Cruza coordenadas GPS, severidade de infestação e filtros dinâmicos por talhão e cultura.",
+          "Dashboard com mapas de calor (Leaflet) cruzando GPS, severidade e filtros por talhão.",
       },
       {
         layer: "Mobile",
         badge: "React Native (Offline-First)",
         description:
-          "App em React Native concebido para operação 100% offline em campo. Salva coletas em fila local (AsyncStorage) e sincroniza automaticamente assim que detecta conexão.",
+          "Operação 100% offline em campo com fila local (AsyncStorage) e sincronização automática.",
       },
       {
         layer: "Back-end & API",
         badge: "Node.js & TypeScript",
         description:
-          "API RESTful em camadas de serviço (Clean Architecture). Responsável pela ingestão em lote, resolução de conflitos de sincronização e validação geoespacial.",
+          "API em Clean Architecture para ingestão em lote, resolução de conflitos e validação GPS.",
       },
     ],
     highlight:
-      "Pipeline completo Offline-First: da coleta georreferenciada no campo sem conectividade à sincronização resiliente na API e visualização em tempo real em mapas de calor, eliminando 100% das fichas manuais.",
+      "Pipeline Offline-First completo: coleta sem rede até visualização em mapa de calor, eliminando fichas manuais.",
     stack: [
       "Next.js",
       "React",
@@ -64,33 +64,33 @@ export const featuredProjects: FeaturedProject[] = [
     number: "02",
     icon: <FiCpu size={20} />,
     name: "LaserControl — Sistema de Produção a Laser",
-    tagline: "Sistema industrial de alta disponibilidade (Offline-First) para chão de fábrica e controle de máquinas",
+    tagline: "Controle industrial Offline-First para chão de fábrica e máquinas a laser",
     problem:
-      "Oscilações ou quedas de internet não podiam paralisar máquinas industriais a laser. O chão de fábrica exigia operação 100% autônoma sem rede, integração Serial direta e rastreabilidade estrita entre operadores.",
-    architecture:
-      "Arquitetura distribuída em 3 camadas (Desktop Client, Web API intermediária e Shared Library), projetada sob o padrão Offline-First para produção contínua:",
+      "Quedas de rede não podiam parar máquinas a laser nem comprometer a rastreabilidade dos operadores.",
+    architecture: "Arquitetura em 3 camadas (Desktop, Web API e Shared Library) para operação contínua:",
+    flowTrace: "Serial RS-232 ➔ Cofre SQLite (60s) ➔ ASP.NET Core ➔ MySQL HTTP 200",
     architectureLayers: [
       {
         layer: "Desktop App",
         badge: "C# (.NET) & ReaLTaiizor UI",
         description:
-          "Interface em C# WinForms com Material UI. Envia comandos via porta Serial (RS-232/COM) com modo simulador integrado e mantém fila de contingência em cofre local SQLite.",
+          "Comandos via porta Serial (RS-232/COM) com modo simulador e fila de contingência em SQLite.",
       },
       {
         layer: "Back-end & Web API",
         badge: "ASP.NET Core & MySQL",
         description:
-          "API REST intermediária com RBAC, senhas em BCrypt e banco MySQL. Inclui Auto-Migration e Seed inicial automático, dispensando execução manual de scripts SQL.",
+          "API REST com RBAC, BCrypt, MySQL, Auto-Migration e seed automático.",
       },
       {
         layer: "LaserProduction.Shared",
         badge: "Class Library & DTOs",
         description:
-          "Biblioteca de classes compartilhada contendo entidades de domínio, validações e DTOs tipados. Garante consistência estrita de contratos trafegados entre desktop e servidor.",
+          "Entidades de domínio e DTOs tipados compartilhados entre desktop e servidor.",
       },
     ],
     highlight:
-      "Guardião Offline em 4 etapas: rotina em background verifica a rede a cada 60s, drena a fila do SQLite, despacha em lote para a Web API e expurga os registros locais apenas após confirmação HTTP 200 OK.",
+      "Rotina de contingência em background a cada 60s: drena a fila SQLite, envia em lote e limpa após HTTP 200 OK.",
     stack: [
       "C#",
       ".NET",
@@ -111,33 +111,33 @@ export const featuredProjects: FeaturedProject[] = [
     number: "03",
     icon: <FiShield size={20} />,
     name: "Sentinel Monitor — Observabilidade & Agentes Multi-Tenant",
-    tagline: "Plataforma SaaS para monitoramento de servidores VPS, agentes autônomos em Python e sondas sintéticas",
+    tagline: "SaaS de monitoramento VPS com agentes em Python e proteção Anti-SSRF",
     problem:
-      "Monitoramento de servidores VPS em múltiplos provedores sem expor portas vulneráveis de entrada (inbound). Soluções comuns não tinham proteção anti-SSRF em testes sintéticos nem buffer para quedas de rede.",
-    architecture:
-      "Arquitetura distribuída de microsserviços integrando agentes de telemetria em Python, backend assíncrono em FastAPI e dashboard moderno em Next.js 15:",
+      "Monitorar servidores VPS sem expor portas de entrada e com proteção Anti-SSRF em sondas sintéticas.",
+    architecture: "Microsserviços integrando agentes Python, FastAPI assíncrono e dashboard Next.js 15:",
+    flowTrace: "Agente Python (Outbound) ➔ FastAPI Anti-SSRF ➔ Dashboard Next.js 15",
     architectureLayers: [
       {
-        layer: "Agente Autônomo Multiplataforma",
+        layer: "Agente Multiplataforma",
         badge: "Python 3.10+ & psutil",
         description:
-          "Daemon leve em Python (Linux systemd, macOS e Windows) operando em modo 100% outbound. Coleta CPU, RAM, I/O, portas e Docker, com buffer local criptografado para contingência offline.",
+          "Daemon 100% outbound coletando CPU, RAM, I/O, portas e Docker com buffer local criptografado.",
       },
       {
         layer: "Back-end & API Assíncrona",
         badge: "FastAPI & SQLAlchemy 2.0 Async",
         description:
-          "API RESTful assíncrona em FastAPI e SQLAlchemy 2.0. Possui sondas sintéticas (HTTP/TCP) com blindagem Anti-SSRF (bloqueio pós-DNS de IPs privados e metadados de nuvem) e despachante SMTP.",
+          "Sondas HTTP/TCP com bloqueio pós-DNS Anti-SSRF e alertas via SMTP.",
       },
       {
         layer: "Front-end & Dashboard SaaS",
         badge: "Next.js 15 & Tailwind CSS",
         description:
-          "Painel SaaS multi-tenant em Next.js 15 com RBAC. Renderiza telemetria em tempo real, gráficos de latência com Recharts, histórico de incidentes e pipeline de updates.",
+          "Painel multi-tenant com RBAC, telemetria em tempo real e gráficos Recharts.",
       },
     ],
     highlight:
-      "Segurança de Borda e Anti-SSRF: Agentes operam 100% outbound sem portas expostas e com buffer criptografado. Sondas sintéticas contam com bloqueio pós-resolução DNS contra ataques SSRF em redes privadas.",
+      "Agentes 100% outbound sem portas abertas e sondas sintéticas com bloqueio pós-DNS contra SSRF.",
     stack: [
       "Python",
       "FastAPI",
@@ -153,5 +153,50 @@ export const featuredProjects: FeaturedProject[] = [
     githubUrl: "https://github.com/edu-mguerra/SentinelMonitor",
     demoUrl: "",
     proprietary: false,
+  },
+  {
+    number: "04",
+    icon: <FiRepeat size={20} />,
+    name: "Integração TOTVS — Sistemas de Terceiros & RM",
+    tagline: "Middleware proprietário desenvolvido para sincronização bidirecional entre APIs externas e o TOTVS RM",
+    problem:
+      "Dados espalhados em sistemas de terceiros exigiam lançamentos manuais no TOTVS RM, gerando atrasos e divergências.",
+    architecture: "Fluxo interativo entre origens externas, middleware próprio e o TOTVS RM:",
+    isFlowDiagram: true,
+    architectureLayers: [
+      {
+        layer: "Sistemas de Terceiros",
+        badge: "APIs REST & Webhooks",
+        description:
+          "Consumo e envio de eventos com plataformas externas, bancos SQL e arquivos estruturados.",
+      },
+      {
+        layer: "Middleware Próprio",
+        badge: "C# / .NET & Node.js",
+        description:
+          "Mapeamento De/Para, validação de regras, controle de idempotência e fila de reprocessamento.",
+      },
+      {
+        layer: "TOTVS RM",
+        badge: "TBC / DataServer & SQL Server",
+        description:
+          "Gravação e leitura via WebServices nativos (SOAP/REST), preservando regras e integridade do ERP.",
+      },
+    ],
+    highlight:
+      "Motor de integração desenvolvido sob medida com controle de idempotência, auditoria por transação e reprocessamento automático.",
+    stack: [
+      "TOTVS RM",
+      "TBC / DataServer",
+      "C# / .NET",
+      "Node.js",
+      "REST & SOAP",
+      "SQL Server",
+      "ETL",
+      "Webhooks",
+    ],
+    githubUrl: "",
+    demoUrl: "",
+    proprietary: true,
   },
 ];

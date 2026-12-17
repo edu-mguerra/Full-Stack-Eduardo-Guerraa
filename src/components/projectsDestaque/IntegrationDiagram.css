@@ -1,0 +1,243 @@
+.diagramWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.diagramToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.diagramModeTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.diagramModeLabel {
+  font-size: 0.76rem;
+  opacity: 0.65;
+  margin-right: 0.15rem;
+}
+
+.diagramModeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: all 0.2s ease;
+}
+
+.diagramModeBtn:hover {
+  opacity: 1;
+  border-color: var(--mode-accent, #667eea);
+}
+
+.diagramModeBtn.active {
+  opacity: 1;
+  background: rgba(102, 126, 234, 0.16);
+  border-color: var(--mode-accent, #667eea);
+  box-shadow: 0 0 14px rgba(102, 126, 234, 0.2);
+}
+
+.diagramPipelineStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  opacity: 0.88;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mode-accent, #4facfe);
+  box-shadow: 0 0 8px var(--mode-accent, #4facfe);
+  flex-shrink: 0;
+}
+
+.diagramCanvas {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr 48px 1fr;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: rgba(12, 12, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.diagramNode {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 2px solid var(--node-accent, #667eea);
+  cursor: pointer;
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.diagramNode:hover,
+.diagramNode.selected {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--node-accent, #667eea);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.diagramNodeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.diagramNodeIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--node-accent, #667eea);
+  flex-shrink: 0;
+}
+
+.diagramNodeBadge {
+  font-size: 0.68rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0.85;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.diagramNodeTitle {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.diagramNodeDesc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  opacity: 0.75;
+}
+
+.diagramConnector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  position: relative;
+}
+
+.connectorTrack {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: visible;
+}
+
+.connectorPacket {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px currentColor;
+}
+
+.connectorDirectionIcon {
+  opacity: 0.6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagramTraceBar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  background: rgba(10, 10, 14, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--mode-accent, #4facfe);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.traceIcon {
+  flex-shrink: 0;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+.traceCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  opacity: 0.9;
+  white-space: normal;
+  word-break: break-word;
+}
+
+@media (max-width: 900px) {
+  .diagramCanvas {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .diagramConnector {
+    flex-direction: row;
+    height: 28px;
+    width: 100%;
+  }
+
+  .connectorTrack {
+    width: 2px;
+    height: 100%;
+    display: none;
+  }
+
+  .connectorDirectionIcon {
+    transform: rotate(90deg);
+  }
+}

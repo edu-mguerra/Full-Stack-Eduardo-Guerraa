@@ -11,11 +11,14 @@ export default function Footer() {
         <div className="footerMain">
           <div className="footerText">
             <h3>Eduardo Guerra</h3>
-            <p>Desenvolvedor Full Stack</p>
+            <p>Desenvolvedor Full Stack &amp; Engenheiro de IA</p>
             <div className="footerDivider"></div>
             <p className="footerQuote">
               Transformando ideias em soluções digitais inovadoras
             </p>
+            <a href="#hero" className="backToTopLink">
+              Voltar ao topo ↑
+            </a>
           </div>
 
           <div className="footerSocial">

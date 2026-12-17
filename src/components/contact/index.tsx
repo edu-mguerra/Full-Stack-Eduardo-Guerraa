@@ -1,10 +1,27 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import "./contact.css";
+import { FiCopy, FiCheck } from "react-icons/fi";
 import { contacts } from "@/data/contacts";
 
+const WHATSAPP_DISPLAY = "+55 (87) 99202-0340";
+
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(WHATSAPP_DISPLAY);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
-    <section className="contact">
+    <section className="contact" id="contact">
       <div className="contactHeader">
         <h2 className="contactTitle">Vamos Conversar?</h2>
         <div className="headerDivider"></div>
@@ -12,6 +29,15 @@ export default function Contact() {
           Estou sempre aberto a novas conversas. 
           Escolha a melhor forma de entrar em contato comigo!
         </p>
+
+        <button
+          type="button"
+          className={`quickCopyBtn ${copied ? "copied" : ""}`}
+          onClick={handleCopyPhone}
+        >
+          {copied ? <FiCheck size={15} /> : <FiCopy size={15} />}
+          <span>{copied ? "Número copiado!" : `Copiar WhatsApp: ${WHATSAPP_DISPLAY}`}</span>
+        </button>
       </div>
 
       <div className="contactGrid2x2">

@@ -185,10 +185,14 @@ export const Hero = () => {
               </div>
             </div>
 
-            <div className='scrollIndicator'>
+            <a
+              href="#projects"
+              className='scrollIndicator'
+              aria-label="Rolar para Projetos em Destaque"
+            >
               <div className='scrollLine'></div>
               <span>Scroll</span>
-            </div>
+            </a>
           </div>
         </div>
       </div>

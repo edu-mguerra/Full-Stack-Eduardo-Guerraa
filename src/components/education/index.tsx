@@ -9,7 +9,7 @@ import {
   FiBookOpen, FiBriefcase, FiCode, 
   FiCalendar, FiMapPin, FiCheckCircle
 } from 'react-icons/fi';
-import { educationData, techStack } from '@/data/education';
+import { educationData, experienceHighlights, techStack } from '@/data/education';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -30,7 +30,7 @@ const itemVariants = {
 
 export default function Education() {
   return (
-    <section className="education">
+    <section className="education" id="experience">
       <div className="bg-glow bg-glow-1"></div>
       <div className="bg-glow bg-glow-2"></div>
 
@@ -87,6 +87,19 @@ export default function Education() {
                       </div>
                     </div>
 
+                    <div className="experienceHighlightsGrid">
+                      {experienceHighlights.map((item) => (
+                        <div
+                          key={item.title}
+                          className="experienceHighlightCard"
+                          style={{ "--highlight-accent": item.accent } as React.CSSProperties}
+                        >
+                          <h5>{item.title}</h5>
+                          <p>{item.description}</p>
+                        </div>
+                      ))}
+                    </div>
+
                     <div className="techSection">
                       <div className="techHeader">
                         <FiCode size={20} />
@@ -98,6 +111,7 @@ export default function Education() {
                           <motion.div 
                             key={idx} 
                             className="techCategory"
+                            style={{ "--cat-accent": tech.color || "#667eea" } as React.CSSProperties}
                             whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.08)" }}
                           >
                             <div className="techCategoryHeader">
@@ -119,6 +133,11 @@ export default function Education() {
             </div>
           </div>
         </motion.div>
+
+        <div className="componentsContainer">
+          <Certificatee />
+          <Stats />
+        </div>
 
         <motion.div 
           className="educationSection"
@@ -169,11 +188,6 @@ export default function Education() {
             ))}
           </div>
         </motion.div>
-
-        <div className="componentsContainer">
-          <Certificatee />
-          <Stats />
-        </div>
       </div>
     </section>
   );

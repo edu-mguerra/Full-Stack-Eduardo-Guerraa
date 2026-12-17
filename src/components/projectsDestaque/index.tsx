@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import "./style.css";
 import {
   FiChevronRight,
@@ -15,6 +15,7 @@ import {
 import { FaGithub } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { featuredProjects } from "@/data/featuredProjects";
+import IntegrationDiagram from "./IntegrationDiagram";
 
 const getLayerIcon = (layerName: string) => {
   const normalized = layerName.toLowerCase();
@@ -26,6 +27,7 @@ const getLayerIcon = (layerName: string) => {
 
 export default function FeaturedProjects() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const project = featuredProjects[currentIndex];
 
   const handlePrev = () => {
@@ -34,6 +36,24 @@ export default function FeaturedProjects() {
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev < featuredProjects.length - 1 ? prev + 1 : prev));
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStartRef.current) return;
+    const touch = e.changedTouches[0];
+    const deltaX = touch.clientX - touchStartRef.current.x;
+    const deltaY = touch.clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+
+    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX < 0) handleNext();
+      else handlePrev();
+    }
   };
 
   return (
@@ -61,7 +81,11 @@ export default function FeaturedProjects() {
           ))}
         </div>
 
-        <div className="projectsContent">
+        <div
+          className="projectsContent"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={project.number}
@@ -119,22 +143,11 @@ export default function FeaturedProjects() {
                     <p className="architectureIntro">{project.architecture}</p>
 
                     {project.architectureLayers && (
-                      <div className="architectureLayersGrid">
-                        {project.architectureLayers.map((layer) => (
-                          <div key={layer.layer} className="architectureLayerCard">
-                            <div className="layerCardHeader">
-                              <div className="layerTitleGroup">
-                                <span className="layerIconWrapper">
-                                  {getLayerIcon(layer.layer)}
-                                </span>
-                                <span className="layerName">{layer.layer}</span>
-                              </div>
-                              <span className="layerBadge">{layer.badge}</span>
-                            </div>
-                            <p className="layerDescription">{layer.description}</p>
-                          </div>
-                        ))}
-                      </div>
+                      <IntegrationDiagram
+                        layers={project.architectureLayers}
+                        isMultiMode={project.isFlowDiagram}
+                        defaultTrace={project.flowTrace}
+                      />
                     )}
                   </div>
 
@@ -192,6 +205,8 @@ export default function FeaturedProjects() {
             <FiChevronRight size={18} />
           </button>
         </div>
+
+        <p className="mobileSwipeHint">← Deslize com o dedo para trocar de projeto →</p>
       </div>
     </section>
   );

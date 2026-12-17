@@ -29,6 +29,8 @@ export interface FeaturedProject {
   problem: string;
   architecture: string;
   architectureLayers?: ArchitectureLayer[];
+  isFlowDiagram?: boolean;
+  flowTrace?: string;
   highlight: string;
   stack: string[];
   githubUrl: string;
@@ -58,6 +60,7 @@ export interface EducationItem {
 
 export interface TechCategory {
   category: string;
+  color?: string;
   icon: React.ReactNode;
   items: string[];
 }
